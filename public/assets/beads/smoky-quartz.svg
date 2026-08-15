@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="body" cx="40%" cy="36%" r="58%">
+      <stop offset="0%" stop-color="#ece4da"/>
+      <stop offset="15%" stop-color="#dcd0c0"/>
+      <stop offset="40%" stop-color="#c0b098"/>
+      <stop offset="68%" stop-color="#a09078"/>
+      <stop offset="88%" stop-color="#807058"/>
+      <stop offset="100%" stop-color="#605040"/>
+    </radialGradient>
+    <radialGradient id="highlight" cx="30%" cy="24%" r="30%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="white" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="68%" cy="72%" r="50%">
+      <stop offset="0%" stop-color="#1a1008" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#1a1008" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1a1008" stop-opacity="0.45"/>
+    </radialGradient>
+    <radialGradient id="innerGlow" cx="45%" cy="38%" r="40%">
+      <stop offset="0%" stop-color="#f8f0e8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="stoneTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="9" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+      <feComponentTransfer in="gray" result="alphaNoise"><feFuncA type="linear" slope="0.2" intercept="0"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="alphaNoise" mode="overlay"/>
+    </filter>
+    <clipPath id="circle"><circle cx="100" cy="100" r="96"/></clipPath>
+  </defs>
+  <g clip-path="url(#circle)">
+    <circle cx="100" cy="100" r="96" fill="url(#body)" filter="url(#stoneTexture)"/>
+    <ellipse cx="85" cy="105" rx="28" ry="14" fill="#504030" fill-opacity="0.06" transform="rotate(-8 85 105)"/>
+    <circle cx="100" cy="100" r="96" fill="url(#innerGlow)"/>
+    <circle cx="100" cy="100" r="96" fill="url(#highlight)"/>
+    <circle cx="100" cy="100" r="96" fill="url(#shadow)"/>
+    <circle cx="100" cy="100" r="95" fill="none" stroke="white" stroke-opacity="0.1" stroke-width="2"/>
+  </g>
+</svg>
